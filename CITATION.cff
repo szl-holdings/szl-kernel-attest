@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "szl-kernel-attest"
+abstract: "Fail-closed ring-0 workload attestation for the SZL estate: observes a workload from beneath it (kernel scheduler events via bpftrace) so a workload cannot lie about what ran."
+type: software
+authors:
+  - name: "SZL Holdings"
+repository-code: "https://github.com/szl-holdings/szl-kernel-attest"
+license: Apache-2.0

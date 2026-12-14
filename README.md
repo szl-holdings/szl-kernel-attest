@@ -4,6 +4,10 @@ Fail-closed **ring-0 workload attestation** for the SZL estate: observes a
 workload from *beneath* it (kernel scheduler events via bpftrace
 tracepoint:sched:sched_switch) so a workload cannot lie about what ran.
 
+## Scope and data boundary
+
+The repository observes workload scheduler events via bpftrace and writes receipts containing kernel evidence, fail-closed status, optional NVML energy, and environment facts. A non-clinical designation, PHI or patient-data restrictions, and synthetic-only requirements are not stated and are UNKNOWN.
+
 ## Doctrine (fail-closed)
 
 Kernel claims appear in a receipt **only** when bpftrace actually observed
@@ -32,3 +36,10 @@ Key fields: kernel_evidence.sched_switch_events (int|null), fail_closed
   lane and to x402 (pay for kernel-attested inference).
 
 Apache-2.0. Part of the SZL Holdings estate.
+
+## What this is NOT
+
+- Kernel claims appear in a receipt only when bpftrace actually observed them.
+- Missing bpftrace, root-only BPF without passwordless sudo, or unparseable probe output produces `kernel_evidence: null` with a note, never a fabricated ring-0 claim.
+- NVML energy is optional and fail-closed; `nvml.joules` can be null.
+- Integration with conformal abstention / Lambda-geometry and x402 is a T2 roadmap item, not a stated current capability.
